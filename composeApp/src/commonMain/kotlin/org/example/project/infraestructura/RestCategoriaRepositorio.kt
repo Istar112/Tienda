@@ -4,7 +4,10 @@ import org.example.project.modelo.ICategoriaRepository
 import org.example.project.modelo.Categoria
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.*
+import io.ktor.http.*
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -21,20 +24,26 @@ class RestCategoriaRepositorio(private val url:String, private val _client: Http
     }
 
     override suspend fun update(item: Categoria) {
-        TODO("Not yet implemented")
+        _client.put("$url/${item.id}") {
+            contentType(ContentType.Application.Json)
+            setBody(item)
+        }
     }
 
     override suspend fun create(item: Categoria) {
-        TODO("Not yet implemented")
+        _client.post(url) {
+            contentType(ContentType.Application.Json)
+            setBody(item)
+        }
     }
 
     override suspend fun delete(item: Categoria?) {
-        TODO("Not yet implemented")
+        if (item == null) return
+        item.id?.let { delete(it) }
     }
 
     override suspend fun delete(id: String) {
-        TODO("Not yet implemented")
-    }
+        _client.delete("$url/$id")    }
 
     override suspend fun findById(id: String): Categoria? {
         TODO("Not yet implemented")

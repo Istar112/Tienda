@@ -1,11 +1,11 @@
 package org.example.project.modelo
 
 interface IProductoRepository {
-    fun all(): MutableList<Producto>
-    fun update(item: Producto)
-    fun create(item: Producto)
-    fun delete(item: Producto?)
-    fun delete(id: String)
-    fun findById(id: String): Producto?
-    fun existsById(id: String): Boolean
+    suspend fun all(): MutableList<Producto>
+    suspend fun update(item: Producto)
+    suspend fun create(item: Producto)
+    suspend fun delete(item: Producto?)
+    suspend fun delete(id: String)
+    suspend fun findById(id: String): Producto?
+    suspend fun existsById(id: String): Boolean
 }
